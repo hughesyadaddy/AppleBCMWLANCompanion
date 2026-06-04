@@ -1,0 +1,18 @@
+<!--
+  Track B (BCM4388): BCMCompanionAWDL + BCMC firmware injection.
+  Requires waiver or Track A success before relying on 4388 AWDL.
+  Kext order: Lilu → AppleBCMWLANCompanion → BCMCompanionAWDL → BlueToolFixup
+  boot-args: -v wlan.pcie.detectsabotage=0 -bcawdldbg
+  Install firmware: sudo bash scripts/install-firmware-4388.sh artifacts/firmware/bundle-15-6-1
+-->
+<key>PciRoot(0x0)/Pci(0x1C,0x1)/Pci(0x0,0x0)</key>
+<dict>
+	<key>bcmc-firmware-path</key>
+	<string>/usr/local/share/Firmware/Wifi/BCM4388-firmware.trx</string>
+	<key>bcmc-firmware-hash</key>
+	<data>REPLACE_FROM_artifacts/firmware/system-firmware.hash.b64_OR_install_script</data>
+	<key>bcmc-fake-chip-number</key>
+	<data>NDREAA==</data>
+	<key>bcmc-module-instance</key>
+	<string>willamette</string>
+</dict>

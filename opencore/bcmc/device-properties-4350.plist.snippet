@@ -1,0 +1,18 @@
+<!--
+  OpenCore DeviceProperties snippet for BCM4350 / DW1820A (14e4:43a3)
+  Replace PciRoot path with yours from Hackintool.
+  Note: WPA/WPA2 not supported on BCMC for this chip.
+-->
+<key>PciRoot(0x0)/Pci(0x1C,0x1)/Pci(0x0,0x0)</key>
+<dict>
+	<key>bcmc-firmware-path</key>
+	<string>/usr/local/share/firmware/wifi/brcmfmac4350-pcie_7.35.180.119.bin</string>
+	<key>bcmc-firmware-hash</key>
+	<data>
+	VpHR4M63C68Y77eg7Gy4T+ue3S0HAMUltCkwxOfkuEU=
+	</data>
+	<key>bcmc-srom-slide</key>
+	<data>
+	QAAAAA==
+	</data>
+</dict>

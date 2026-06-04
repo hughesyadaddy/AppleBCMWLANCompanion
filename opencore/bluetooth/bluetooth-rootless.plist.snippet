@@ -1,0 +1,41 @@
+<!--
+  Rootless Bluetooth for Tahoe. Merge into config.plist sections as marked.
+  See opencore/bluetooth/README.md for the decision tree. No OCLP, no core-file edits.
+-->
+
+<!-- ============ Kernel → Add (order matters; after Lilu) ============ -->
+<!--
+  <dict><key>BundlePath</key><string>BlueToolFixup.kext</string>...           # only if a gate bites
+  <dict><key>BundlePath</key><string>BrcmFirmwareData.kext</string>...        # Broadcom dongle FW
+  <dict><key>BundlePath</key><string>BrcmPatchRAM3.kext</string>...           # Broadcom dongle FW upload
+  <dict><key>BundlePath</key><string>BCMCompanionAWDL.kext</string>...        # optional -bccontbt USB transport
+-->
+
+<!-- ============ NVRAM → Add ============ -->
+<key>7C436110-AB2A-4BBB-A880-FE41995C9F82</key>
+<dict>
+	<key>bluetoothExternalDongleFailed</key>
+	<data>AA==</data>
+	<key>bluetoothInternalControllerInfo</key>
+	<data>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</data>
+</dict>
+<!-- Product-name spoof: only needed for non-accepted USB dongles + BlueToolFixup -->
+<key>4D1FDA02-38C7-4A6A-9CC6-4BCCA8B30102</key>
+<dict>
+	<key>btlfx-product-name</key>
+	<data>QkNNOTIwNzAyIEJsdWV0b290aCA0LjA=</data>
+</dict>
+
+<!-- ============ NVRAM → Delete (force re-apply each boot) ============ -->
+<!--
+  7C436110-AB2A-4BBB-A880-FE41995C9F82:
+    bluetoothExternalDongleFailed
+    bluetoothInternalControllerInfo
+-->
+
+<!-- ============ NVRAM → Add → 7C4364...:boot-args (append) ============ -->
+<!--   -bccontbt   (our kext forces USB transport)
+       OR  -btlfxboardid -btlfxallowanyaddr -btlfxchipsetdetection   (BlueToolFixup) -->
+
+<!-- ============ PlatformInfo → Generic ============ -->
+<!--   SystemProductName = iMac18,3   (USB transport + Continuity)  -->

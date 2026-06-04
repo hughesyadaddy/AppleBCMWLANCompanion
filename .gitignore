@@ -1,34 +1,45 @@
-# Xcode
-#
-# gitignore contributors: remember to update Global/Xcode.gitignore, Objective-C.gitignore & Swift.gitignore
-
-## User settings
-xcuserdata/
-
-## compatibility with Xcode 8 and earlier (ignoring not required starting Xcode 9)
-*.xcscmblueprint
-*.xccheckout
-
-## compatibility with Xcode 3 and earlier (ignoring not required starting Xcode 4)
-build/
-cmake-build*/
-DerivedData/
-*.moved-aside
-*.pbxuser
-!default.pbxuser
-*.mode1v3
-!default.mode1v3
-*.mode2v3
-!default.mode2v3
-*.perspectivev3
-!default.perspectivev3
-
-## Gcc Patch
-/*.gcno
-
-.idea/
+# --- OS / editor ---
 .DS_Store
-._DS_Store
-__private/
-Lilu.kext/
-/AppleBCMWLANCompanion/ProjectVersion.hpp
+.vscode/
+
+# --- Build output & DerivedData ---
+build/
+artifacts/build/
+artifacts/baseline/config.plist.*
+artifacts/gates/*.pass
+artifacts/gates/*.fail
+
+# --- Vendored dependency clones (fetch separately; see docs/SETUP.md) ---
+# These are external repositories with their own history/licenses.
+kext/Lilu/
+kext/MacKernelSDK/
+kext/IO80211-Patches/
+kext/RestrictEvents/
+kext/BrcmPatchRAM/
+
+# --- Build-script-generated symlinks into the vendored deps above ---
+kext/BCMCompanionAWDL/Lilu.kext/
+kext/BCMCompanionAWDL/MacKernelSDK
+
+# --- Apple-derived / non-redistributable binaries (local extraction only) ---
+binary/
+apple-drivers/
+corpus/bcmc-decompile/
+artifacts/firmware/carve/
+artifacts/firmware/bundle-*/
+**/*.trx
+**/*.clmb
+**/*.clm_blob
+**/*.pcfb
+**/*.txcb
+**/*.sig
+**/*.dfu
+**/*.hcd
+**/*.bin
+
+# --- Raw RE dumps of Apple binaries (keep curated .md findings, not raw blobs) ---
+analysis/0*_*.txt
+/tmp/
+
+# --- Built kext bundle (reproducible via scripts/build-bcawdl-manual.sh) ---
+build/Release/

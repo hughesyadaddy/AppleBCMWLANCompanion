@@ -1,0 +1,6 @@
+{
+  "reason": "Hardware is BCM4388 only; Track A validation deferred",
+  "accepted_risk": true,
+  "recorded_at": "2026-06-04T00:00:00Z",
+  "recorded_by": "operator"
+}

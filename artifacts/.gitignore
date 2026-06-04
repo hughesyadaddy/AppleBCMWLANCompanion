@@ -1,0 +1,7 @@
+baseline/config.plist.*
+gates/*.pass
+gates/*.fail
+firmware/*.bin
+firmware/*.trx
+firmware/*.clmb
+build/*.log
